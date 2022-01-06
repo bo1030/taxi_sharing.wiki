@@ -473,7 +473,7 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 
 * 결과
   * 200
-  ```
+```
 {
 	"amount": 결과갯수(int)
 	"crooms":[
@@ -484,7 +484,7 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 	]
 
 }
-  ```
+```
   * 400
   * 500
 
