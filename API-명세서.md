@@ -473,6 +473,18 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 
 * 결과
   * 200
+  ```
+{
+	"amount": 결과갯수(int)
+	"crooms":[
+	  {
+		"crname":"채팅방이름",
+		"crid":"채팅방 id"
+	  }
+	]
+
+}
+  ```
   * 400
   * 500
 
@@ -483,11 +495,27 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 * 쿼리
 
 * 헤더
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 
 * 바디
+```
+{
+    "crname":"채팅방이름",
+    "users":
+}
+```
 
 * 결과
   * 200
+  ```
+  {
+	"crid":"채팅방 id"
+  }
+  ```
   * 400
   * 500
 
@@ -500,8 +528,24 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 * 쿼리
 
 * 헤더
-
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 * 바디
+```
+{
+     "crname":"채팅방이름",
+        "crid":"채팅방 id"
+        "users" : [
+            "uid1",
+            "uid2",
+            ...
+        ],
+        기타정보 DB 보고 알아서 채우기
+}
+```
 
 * 결과
   * 200
@@ -520,6 +564,14 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 
 * 결과
   * 200
+  ```
+  {
+	"uid":"작성자id"
+	"count":안읽은사람 수(int)
+	"context":"채팅내용"
+	"stime":"전송시간"
+  }
+  ```
   * 400
   * 500
 
@@ -530,11 +582,24 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 * 쿼리
 
 * 헤더
-
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 * 바디
-
+```
+{
+    "time":"마지막 읽은 시간"
+}
+```
 * 결과
   * 200
+  ```
+  {
+      "count":안읽은사람 수(int)
+  }
+  ```
   * 400
   * 500
 
