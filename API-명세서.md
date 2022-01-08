@@ -659,7 +659,7 @@ destination_longtitude:도착 경도
             ...
         ]
   }
-  ```
+```
   * 400
   * 500
 
@@ -736,6 +736,7 @@ destination_longtitude:도착 경도
       ...
     ]
 }
+```
 
 
 * 결과
