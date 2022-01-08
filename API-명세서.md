@@ -466,11 +466,15 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 채팅방 목록
 
 * 쿼리
-
-* 헤더
-
-* 바디
-
+```
+departure_time:출발 시간
+departure_address:출발 주소
+departure_latitude:출발 위도
+departure_longtitude:출발 경도
+destination_address:도착 주소
+destination_latitude:도착 위도
+destination_longtitude:도착 경도
+```
 * 결과
   * 200
 ```
@@ -493,8 +497,6 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 
 채팅방 생성
 
-* 쿼리
-
 * 헤더
 ```
 {
@@ -505,11 +507,16 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 * 바디
 ```
 {
-    "crname":"채팅방이름",
-    "users":
-    "hostname":"호스트이름"
-    "ftime":"출발시간"
-    "":""
+    "cname":"채팅방 이름",
+    "host_name":"호스트 이름",
+    "departure_time":"출발 시간",
+    "departure_address":"출발 주소",
+    "departure_latitude":"출발 위도",
+    "departure_longtitude":"출발 경도",
+    "destination_address":"도착 주소",
+    "destination_latitude":"도착 위도",
+    "destination_longtitude":"도착 경도",
+    "maximum_number": 최대 인원(int)
 }
 ```
 
@@ -517,7 +524,20 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
   * 200
   ```
   {
-	"crid":"채팅방 id"
+    "cid": "채팅방 id",
+    "cname":"채팅방 이름",
+    "host_name": "호스트 이름",
+    "status":"상태",
+    "generate_time":"생성 시간",
+    "departure_time":"출발 시간",
+    "departure_address":"출발 주소",
+    "departure_latitude":"출발 위도",
+    "departure_longtitude":"출발 경도",
+    "destination_address":"도착 주소",
+    "destination_latitude":"도착 위도",
+    "destination_longtitude":"도착 경도",
+    "current_number": 인원(int),
+    "maximum_number": 최대 인원(int)
   }
   ```
   * 400
@@ -527,9 +547,45 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 
 ## GET
 
-채팅방에서 채팅 불러오기
+채팅방에서 정보 불러오기
 
-* 쿼리
+* 결과
+  * 200
+  ```
+    {
+        "cid":"채팅방 id",
+        "cname":"채팅방이름",    
+        "host_name":"호스트이름",
+        "maximum_number":"최대 인원",
+        "current_number":"현재 인원"
+        "users" : [
+            {
+                "uid":"uid1",
+                "nickname":"nickname1"
+            },
+            {
+                "uid":"uid2",
+                "nickname":"nickname2"
+            },
+            ...
+        ],
+        "status":"상태",
+        "generate_time":"생성 시간",
+        "departure_time":"출발 시간",
+        "departure_address":"출발 주소",
+        "departure_latitude":"출발 위도",
+        "departure_longtitude":"출발 경도",
+        "destination_address":"도착 주소",
+        "destination_latitude":"도착 위도",
+        "destination_longtitude":"도착 경도",
+    }
+  ```
+  * 400
+  * 500
+
+## POST
+
+채팅방 입장
 
 * 헤더
 ```
@@ -537,51 +593,52 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
     "Aurthorization":"JWT"
 }
 ```
+
 * 바디
 ```
 {
-        "crname":"채팅방이름",
-        "crid":"채팅방 id"
-        "users" : [
-            "uid1",
-            "uid2",
-            ...
-        ],
-        기타정보 DB 보고 알아서 채우기
+    "wid":"대기실 id",
+    "uid":"참가자 id"
 }
 ```
 
 * 결과
   * 200
-  * 400
-  * 500
-
-## POST
-
-채팅 작성
-
-* 쿼리
-
-* 헤더
-
-* 바디
-
-* 결과
-  * 200
   ```
-  {
-	"uid":"작성자id"
-	"count":안읽은사람 수(int)
-	"context":"채팅내용"
-	"stime":"전송시간"
-  }
+    {
+        "cid":"채팅방 id",
+        "cname":"채팅방이름",    
+        "host_name":"호스트이름",
+        "maximum_number":"최대 인원",
+        "current_number":"현재 인원"
+        "users" : [
+            {
+                "uid":"uid1",
+                "nickname":"nickname1"
+            },
+            {
+                "uid":"uid2",
+                "nickname":"nickname2"
+            },
+            ...
+        ],
+        "status":"상태",
+        "generate_time":"생성 시간",
+        "departure_time":"출발 시간",
+        "departure_address":"출발 주소",
+        "departure_latitude":"출발 위도",
+        "departure_longtitude":"출발 경도",
+        "destination_address":"도착 주소",
+        "destination_latitude":"도착 위도",
+        "destination_longtitude":"도착 경도",
+    }
   ```
   * 400
   * 500
 
 ## PUT
 
-채팅 숫자
+채팅방 정보 수정
 
 * 쿼리
 
@@ -591,18 +648,53 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
     "Aurthorization":"JWT"
 }
 ```
+
 * 바디
 ```
 {
-    "time":"마지막 읽은 시간"
+    "cname":"채팅방 이름",
+    "host_name":"호스트 이름",
+    "departure_time":"출발 시간",
+    "departure_address":"출발 주소",
+    "departure_latitude":"출발 위도",
+    "departure_longtitude":"출발 경도",
+    "destination_address":"도착 주소",
+    "destination_latitude":"도착 위도",
+    "destination_longtitude":"도착 경도",
+    "maximum_number": 최대 인원(int)
 }
 ```
+
 * 결과
   * 200
   ```
-  {
-      "count":안읽은사람 수(int)
-  }
+    {
+        "cid":"채팅방 id",
+        "cname":"채팅방이름",    
+        "host_name":"호스트이름",
+        "maximum_number":"최대 인원",
+        "current_number":"현재 인원"
+        "users" : [
+            {
+                "uid":"uid1",
+                "nickname":"nickname1"
+            },
+            {
+                "uid":"uid2",
+                "nickname":"nickname2"
+            },
+            ...
+        ],
+        "status":"상태",
+        "generate_time":"생성 시간",
+        "departure_time":"출발 시간",
+        "departure_address":"출발 주소",
+        "departure_latitude":"출발 위도",
+        "departure_longtitude":"출발 경도",
+        "destination_address":"도착 주소",
+        "destination_latitude":"도착 위도",
+        "destination_longtitude":"도착 경도",
+    }
   ```
   * 400
   * 500
@@ -611,6 +703,84 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 
 채팅방 삭제
 
+* 헤더
+```
+{
+    "Aurthorization":"JWT"
+}
+```
+
+* 결과
+  * 200
+  * 400
+  * 500
+
+# /open-chatting/{crid}/chatting
+
+## GET
+
+채팅방에서 채팅 불러오기
+
+* 헤더
+```
+{
+    "Aurthorization":"JWT"
+}
+```
+
+* 결과
+  * 200
+  ```
+    {
+        "amount": 채팅 갯수(int),
+        "messages":[
+            {
+                "mid":"메세지 ID",
+                "nickname":"닉네임",
+                "text":"채팅 내용",
+                "time":"보낸 시간",
+                "read_count":"읽음 횟수"
+            },
+            {
+                "mid":"메세지 ID",
+                "nickname":"닉네임",
+                "text":"채팅 내용",
+                "time":"보낸 시간",
+                "read_count":"읽음 횟수"
+            },
+            ...
+        ]
+    }
+  ```
+  * 400
+  * 500
+
+## POST
+
+채팅 작성
+
+* 헤더
+{
+    "Aurthorization":"JWT"
+}
+* 바디
+  ```
+    {
+        "text":"채팅 내용",
+        "time":"보낸 시간"
+    }
+  ```
+
+* 결과
+  * 200
+  * 400
+  * 500
+
+
+## DELETE
+
+채팅 삭제
+
 * 쿼리
 
 * 헤더
@@ -619,5 +789,78 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 
 * 결과
   * 200
+  * 400
+  * 500
+
+# /open-chatting/{crid}/chatting/count
+
+## GET
+
+채팅방 채팅 카운트 불러오기
+
+* 헤더
+```
+{
+    "Aurthorization":"JWT"
+}
+```
+
+* 결과
+  * 200
+  ```
+    {
+        "amount": 채팅 갯수(int),
+        "messages":[
+            {
+                "mid":"메세지 ID",
+                "read_count":"읽음 횟수"
+            },
+            {
+                "mid":"메세지 ID",
+                "read_count":"읽음 횟수"
+            },
+            ...
+        ]
+    }
+  ```
+  * 400
+  * 500
+
+## PUT
+
+채팅방 채팅 카운트 수정
+
+* 헤더
+```
+{
+    "Aurthorization":"JWT"
+}
+```
+
+* 바디
+```
+{
+    "read_time": "읽은시간"
+}
+```
+
+* 결과
+  * 200
+  ```
+    {
+        "amount": 채팅 갯수(int),
+        "messages":[
+            {
+                "mid":"메세지 ID",
+                "read_count":"읽음 횟수"
+            },
+            {
+                "mid":"메세지 ID",
+                "read_count":"읽음 횟수"
+            },
+            ...
+        ]
+    }
+  ```
   * 400
   * 500
