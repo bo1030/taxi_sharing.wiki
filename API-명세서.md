@@ -781,11 +781,12 @@ destination_longtitude:도착 경도
 
 채팅 삭제
 
-* 쿼리
-
 * 헤더
-
-* 바디
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 
 * 결과
   * 200
