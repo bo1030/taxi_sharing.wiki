@@ -507,6 +507,9 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 {
     "crname":"채팅방이름",
     "users":
+    "hostname":"호스트이름"
+    "ftime":"출발시간"
+    "":""
 }
 ```
 
@@ -537,7 +540,7 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 * 바디
 ```
 {
-     "crname":"채팅방이름",
+        "crname":"채팅방이름",
         "crid":"채팅방 id"
         "users" : [
             "uid1",
