@@ -632,11 +632,34 @@ destination_longtitude:도착 경도
 * 쿼리
 
 * 헤더
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 
 * 바디
 
 * 결과
   * 200
+```
+  { 
+    "amount": 개수 (int),
+    "payment_info" : [
+            {
+                "payment":"총 금액",
+                "personal payment":"내가 낸 금액",
+                "date":"날짜"
+            },
+            {
+                "payment":"총 금액",
+                "personal payment":"내가 낸 금액",
+                "date":"날짜"
+            },
+            ...
+        ]
+  }
+  ```
   * 400
   * 500
 
@@ -649,11 +672,38 @@ destination_longtitude:도착 경도
 * 쿼리
 
 * 헤더
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 
 * 바디
 
 * 결과
   * 200
+```
+{
+    "wid":"대기실 id",
+    "wname":"대기실이름",    
+    "host_name":"호스트이름",
+    "amount":"유저 수"
+    "payment":"총 금액",
+    "users" : [
+      {
+         "nickname":"nickname1"
+      	 "personal_payment":"각자 낸 돈",
+      	 "paid":"냈는지 안 냈는지"
+      },
+      {
+         "nickname":"nickname1"
+      	 "personal_payment":"각자 낸 돈",
+      	 "paid":"냈는지 안 냈는지"
+      },
+      ...
+    ]
+}
+```
   * 400
   * 500
 
@@ -664,11 +714,52 @@ destination_longtitude:도착 경도
 * 쿼리
 
 * 헤더
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 
 * 바디
+```
+{
+    "payment" : "총 금액",
+    "remainder_payment" : "나머지 금액",
+    "taxi_info":"택시 정보",
+    "payment_list" : [
+      {
+      	 "personal_payment":"각자 낸 돈"
+      },
+      {      
+      	 "personal_payment":"각자 낸 돈"  
+      },
+      ...
+    ]
+}
+
 
 * 결과
   * 200
+```
+{
+    "wid":"대기실 id",
+    "wname":"대기실 이름",    
+    "host_name":"호스트 이름",
+    "amount":"유저 수"
+    "payment":"총 금액",
+    "users" : [
+      {
+      	 "personal_payment":"각자 낸 돈",
+      	 "paid":"냈는지 안 냈는지"
+      },
+      {
+      	 "personal_payment":"각자 낸 돈",
+      	 "paid":"냈는지 안 냈는지"
+      },
+      ...
+    ]
+}
+```
   * 400
   * 500
 
@@ -681,11 +772,22 @@ destination_longtitude:도착 경도
 * 쿼리
 
 * 헤더
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 
 * 바디
 
 * 결과
   * 200
+```
+{
+    "payment":"총 금액",
+    "personal_payment":"내가 낸 금액"
+}
+```
   * 400
   * 500
 
@@ -696,6 +798,11 @@ destination_longtitude:도착 경도
 * 쿼리
 
 * 헤더
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 
 * 바디
 
