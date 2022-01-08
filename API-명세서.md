@@ -480,6 +480,7 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 	  {
 		"crname":"채팅방이름",
 		"crid":"채팅방 id"
+                "hostname":"호스트이름"
 	  }
 	]
 
