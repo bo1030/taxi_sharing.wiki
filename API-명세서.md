@@ -218,23 +218,34 @@ UID의 유저 정보 가져오기
 
 * 쿼리
 
-dep_time, dep_address(좌표로 하거나 주소), des_address
+```
+departure_time:출발 시간
+departure_address:출발 주소
+departure_latitude:출발 위도
+departure_longtitude:출발 경도
+destination_address:도착 주소
+destination_latitude:도착 위도
+destination_longtitude:도착 경도
+```
 
 * 결과
+
   * 200
+
   ```
   {
     "amount": 결과갯수(int),
     "wrooms":[
         {
-            "wname":"대기실이름",
+            "wname":"대기실 이름",
             "wid":"대기실 id"
-            "hostname":"호스트이름"
+            "host_name":"호스트 이름"
         },
         ...
     ]
   }
   ```
+
   * 400
   * 500
 
@@ -242,14 +253,43 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 
 대기실 추가
 
-* 쿼리
-
-* 헤더
-
 * 바디
 
+```
+{
+    "wname":"대기실 이름",
+    "host_name":"호스트 이름",
+    "departure_time":"출발 시간",
+    "departure_address":"출발 주소",
+    "departure_latitude":"출발 위도",
+    "departure_longtitude":"출발 경도",
+    "destination_address":"도착 주소",
+    "destination_latitude":"도착 위도",
+    "destination_longtitude":"도착 경도"
+}
+```
+
 * 결과
+
   * 200
+
+  ```
+  {
+      "wid": "대기실 id",
+      "wname":"대기실 이름",
+      "host_name": "호스트 이름",
+      "status":"상태",
+      "generate_time":"생성 시간",
+      "departure_time":"출발 시간",
+      "departure_address":"출발 주소",
+      "departure_latitude":"출발 위도",
+      "departure_longtitude":"출발 경도",
+      "destination_address":"도착 주소",
+      "destination_latitude":"도착 위도",
+      "destination_longtitude":"도착 경도"
+  }
+  ```
+
   * 400
   * 500
 
@@ -258,6 +298,98 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 ## GET
 
 대기실 정보 불러오기
+
+* 결과
+
+  * 200
+
+```
+{
+    "wid":"대기실 id",
+    "wname":"대기실이름",    
+    "host_name":"호스트이름",
+    "amount":"유저 수"
+    "users" : [
+      {
+      	 "uid":"uid1",
+      	 "nickname":"nickname1"
+      },
+      {
+      	 "uid":"uid2",
+      	 "nickname":"nickname2"
+      },
+      ...
+    ],
+    "status":"상태",
+    "generate_time":"생성 시간",
+    "departure_time":"출발 시간",
+    "departure_address":"출발 주소",
+    "departure_latitude":"출발 위도",
+    "departure_longtitude":"출발 경도",
+    "destination_address":"도착 주소",
+    "destination_latitude":"도착 위도",
+    "destination_longtitude":"도착 경도",
+    "maximum_number":"최대 인원",
+    "current_number":"현재 인원"
+}
+```
+
+  * 400
+  * 500
+
+## POST
+
+대기실 입장
+
+* 바디
+
+```
+{
+    "wid":"대기실 id",
+    "uid":"참가자 id"
+}
+```
+
+* 결과
+
+  * 200
+
+  ```
+  {
+      "wid":"대기실 id",
+      "wname":"대기실이름",    
+      "host_name":"호스트이름",
+      "amount":"유저 수"
+      "users" : [
+        {
+        	 "uid":"uid1",
+        	 "nickname":"nickname1"
+        },
+        {
+        	 "uid":"uid2",
+        	 "nickname":"nickname2"
+        },
+        ...
+      ],
+      "status":"상태",
+      "departure_time":"출발 시간",
+      "departure_address":"출발 주소",
+      "departure_latitude":"출발 위도",
+      "departure_longtitude":"출발 경도",
+      "destination_address":"도착 주소",
+      "destination_latitude":"도착 위도",
+      "destination_longtitude":"도착 경도",
+      "maximum_number":"최대 인원",
+      "current_number":"현재 인원"
+  }
+  ```
+
+  * 400
+  * 500
+
+## PUT
+
+대기실 수정
 
 * 헤더
 
@@ -268,51 +400,56 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 ```
 
 * 바디
+
 ```
-    {
-        "wname":"대기실이름",
-        "wid":"대기실 id"
-        "hostname":"호스트이름"
-        "users" : [
-            "uid1",
-            "uid2",
-            ...
-        ],
-        기타정보 DB 보고 알아서 채우기
-    }
+{
+    "wname":"대기실이름", 
+    "host_name":"호스트이름",
+    "status":"상태",
+    "departure_time":"출발 시간",
+    "departure_address":"출발 주소",
+    "departure_latitude":"출발 위도",
+    "departure_longtitude":"출발 경도",
+    "destination_address":"도착 주소",
+    "destination_latitude":"도착 위도",
+    "destination_longtitude":"도착 경도",
+}
 ```
-* 결과
-  * 200
-  * 400
-  * 500
-
-## POST
-
-대기실 입장
-
-* 쿼리
-
-* 헤더
-
-* 바디
 
 * 결과
+
   * 200
-  * 400
-  * 500
 
-## PUT
+  ```
+  {
+      "wid":"대기실 id",
+      "wname":"대기실이름",    
+      "host_name":"호스트이름",
+      "amount":"유저 수"
+      "users" : [
+        {
+        	 "uid":"uid1",
+        	 "nickname":"nickname1"
+        },
+        {
+        	 "uid":"uid2",
+        	 "nickname":"nickname2"
+        },
+        ...
+      ],
+      "status":"상태",
+      "departure_time":"출발 시간",
+      "departure_address":"출발 주소",
+      "departure_latitude":"출발 위도",
+      "departure_longtitude":"출발 경도",
+      "destination_address":"도착 주소",
+      "destination_latitude":"도착 위도",
+      "destination_longtitude":"도착 경도",
+      "maximum_number":"최대 인원",
+      "current_number":"현재 인원"
+  }
+  ```
 
-대기실 수정
-
-* 쿼리
-
-* 헤더
-
-* 바디
-
-* 결과
-  * 200
   * 400
   * 500
 
@@ -320,11 +457,13 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 
 대기실 삭제
 
-* 쿼리
-
 * 헤더
 
-* 바디
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 
 * 결과
   * 200
@@ -335,48 +474,154 @@ dep_time, dep_address(좌표로 하거나 주소), des_address
 
 ## GET
 
-채팅 받아오기
-
-* 쿼리
+새로운 채팅 받아오기
 
 * 헤더
 
-* 바디
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 
 * 결과
+
   * 200
+
+    ```
+    {
+        "amount": 채팅 갯수(int),
+        "messages":[
+        	{
+        		"mid":"메세지 id",
+        		"nickname":"닉네임",
+        		"text":"채팅 내용",
+        		"time":"보낸 시간",
+        		"read_count":"읽음 횟수"	
+          },
+          {
+          	"mid":"메세지 id",
+            "nickname":"닉네임",
+            "text":"채팅 내용",
+            "time":"보낸 시간",
+            "read_count":"읽음 횟수"
+          },
+        ...
+        ]
+    }
+    ```
+
   * 400
+
   * 500
 
 ## POST
 
 채팅 보내기
 
-* 쿼리
-
 * 헤더
 
+```
+{
+    "Aurthorization":"JWT"
+}
+```
+
 * 바디
+
+```
+{
+    "text":"채팅 내용",
+    "time":"보낸 시간"
+}
+```
 
 * 결과
   * 200
   * 400
   * 500
+
+# /waiting-room/{wid}/chatting/count
+
+## GET
+
+채팅방 채팅 카운트 불러오기
+
+- 헤더
+
+```
+{
+    "Aurthorization":"JWT"
+}
+```
+
+- 결과
+
+  - 200
+
+  ```
+    {
+        "amount": 채팅 갯수(int),
+        "messages":[
+            {
+                "mid":"메세지 ID",
+                "read_count":"읽음 횟수"
+            },
+            {
+                "mid":"메세지 ID",
+                "read_count":"읽음 횟수"
+            },
+            ...
+        ]
+    }
+  ```
+
+  - 400
+  - 500
 
 ## PUT
 
-채팅 숫자
+채팅방 채팅 카운트 수정
 
-* 쿼리
+- 헤더
 
-* 헤더
+```
+{
+    "Aurthorization":"JWT"
+}
+```
 
-* 바디
+- 바디
 
-* 결과
-  * 200
-  * 400
-  * 500
+```
+{
+    "read_time": "읽은시간"
+}
+```
+
+- 결과
+
+  - 200
+
+  ```
+    {
+        "amount": 채팅 갯수(int),
+        "messages":[
+            {
+                "mid":"메세지 ID",
+                "read_count":"읽음 횟수"
+            },
+            {
+                "mid":"메세지 ID",
+                "read_count":"읽음 횟수"
+            },
+            ...
+        ]
+    }
+  ```
+
+  - 400
+  - 500
 
 # /payment
 
