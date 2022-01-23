@@ -222,10 +222,10 @@ UID의 유저 정보 가져오기
 departure_time:출발 시간
 departure_address:출발 주소
 departure_latitude:출발 위도
-departure_longtitude:출발 경도
+departure_longitude:출발 경도
 destination_address:도착 주소
 destination_latitude:도착 위도
-destination_longtitude:도착 경도
+destination_longitude:도착 경도
 ```
 
 * 결과
@@ -262,10 +262,10 @@ destination_longtitude:도착 경도
     "departure_time":"출발 시간",
     "departure_address":"출발 주소",
     "departure_latitude":"출발 위도",
-    "departure_longtitude":"출발 경도",
+    "departure_longitude":"출발 경도",
     "destination_address":"도착 주소",
     "destination_latitude":"도착 위도",
-    "destination_longtitude":"도착 경도"
+    "destination_longitude":"도착 경도"
 }
 ```
 
@@ -283,10 +283,10 @@ destination_longtitude:도착 경도
       "departure_time":"출발 시간",
       "departure_address":"출발 주소",
       "departure_latitude":"출발 위도",
-      "departure_longtitude":"출발 경도",
+      "departure_longitude":"출발 경도",
       "destination_address":"도착 주소",
       "destination_latitude":"도착 위도",
-      "destination_longtitude":"도착 경도"
+      "destination_longitude":"도착 경도"
   }
   ```
 
@@ -325,10 +325,10 @@ destination_longtitude:도착 경도
     "departure_time":"출발 시간",
     "departure_address":"출발 주소",
     "departure_latitude":"출발 위도",
-    "departure_longtitude":"출발 경도",
+    "departure_longitude":"출발 경도",
     "destination_address":"도착 주소",
     "destination_latitude":"도착 위도",
-    "destination_longtitude":"도착 경도",
+    "destination_longitude":"도착 경도",
     "maximum_number":"최대 인원",
     "current_number":"현재 인원"
 }
@@ -375,10 +375,10 @@ destination_longtitude:도착 경도
       "departure_time":"출발 시간",
       "departure_address":"출발 주소",
       "departure_latitude":"출발 위도",
-      "departure_longtitude":"출발 경도",
+      "departure_longitude":"출발 경도",
       "destination_address":"도착 주소",
       "destination_latitude":"도착 위도",
-      "destination_longtitude":"도착 경도",
+      "destination_longitude":"도착 경도",
       "maximum_number":"최대 인원",
       "current_number":"현재 인원"
   }
@@ -409,10 +409,10 @@ destination_longtitude:도착 경도
     "departure_time":"출발 시간",
     "departure_address":"출발 주소",
     "departure_latitude":"출발 위도",
-    "departure_longtitude":"출발 경도",
+    "departure_longitude":"출발 경도",
     "destination_address":"도착 주소",
     "destination_latitude":"도착 위도",
-    "destination_longtitude":"도착 경도",
+    "destination_longitude":"도착 경도",
 }
 ```
 
@@ -441,10 +441,10 @@ destination_longtitude:도착 경도
       "departure_time":"출발 시간",
       "departure_address":"출발 주소",
       "departure_latitude":"출발 위도",
-      "departure_longtitude":"출발 경도",
+      "departure_longitude":"출발 경도",
       "destination_address":"도착 주소",
       "destination_latitude":"도착 위도",
-      "destination_longtitude":"도착 경도",
+      "destination_longitude":"도착 경도",
       "maximum_number":"최대 인원",
       "current_number":"현재 인원"
   }
