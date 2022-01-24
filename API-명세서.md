@@ -220,12 +220,8 @@ UID의 유저 정보 가져오기
 
 ```
 departure_time:출발 시간
-departure_address:출발 주소
-departure_latitude:출발 위도
-departure_longitude:출발 경도
-destination_address:도착 주소
-destination_latitude:도착 위도
-destination_longitude:도착 경도
+departure_boundary: 북서쪽끝 경도; 북서쪽끝 위도; 남동쪽끝 경도; 남동쪽끝 위도;
+destination_boundary: 북서쪽끝 경도; 북서쪽끝 위도; 남동쪽끝 경도; 남동쪽끝 위도;
 ```
 
 * 결과
@@ -821,12 +817,8 @@ destination_longitude:도착 경도
 * 쿼리
 ```
 departure_time:출발 시간
-departure_address:출발 주소
-departure_latitude:출발 위도
-departure_longitude:출발 경도
-destination_address:도착 주소
-destination_latitude:도착 위도
-destination_longitude:도착 경도
+departure_boundary: 북서쪽끝 경도; 북서쪽끝 위도; 남동쪽끝 경도; 남동쪽끝 위도;
+destination_boundary: 북서쪽끝 경도; 북서쪽끝 위도; 남동쪽끝 경도; 남동쪽끝 위도;
 ```
 * 결과
   * 200
